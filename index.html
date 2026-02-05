@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Hemlata 🎉</title>
+  <style>
+    body{
+      font-family: system-ui, Arial;
+      margin:0; min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+      padding: 20px;
+    }
+    .card{
+      background: white; padding: 28px; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      text-align:center; max-width: 420px; width:100%;
+    }
+    button{
+      border:0; padding: 12px 18px; border-radius: 12px;
+      cursor:pointer; font-size:16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.12);
+    }
+    .btn{
+      background:#ff4d88; color:white;
+    }
+
+    /* Modal */
+    .overlay{
+      position: fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center;
+      padding: 18px;
+    }
+    .overlay.show{ display:flex; }
+
+    .modal{
+      background:white; border-radius: 18px;
+      max-width: 560px; width:100%;
+      padding: 22px 22px 16px;
+      position: relative;
+      animation: pop .18s ease-out;
+    }
+    @keyframes pop { from{ transform: scale(.92); opacity:.6 } to{ transform: scale(1); opacity:1 } }
+
+    .close{
+      position:absolute; right:14px; top:10px;
+      background: #f3f3f3;
+    }
+    .title{ font-size: 26px; margin: 0 0 10px; }
+    .msg{ font-size: 16px; line-height: 1.6; margin: 0 0 14px; white-space: pre-line; }
+    .small{ font-size: 13px; opacity: .75; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Birthday Surprise</h1>
+    <p>Tap to open your surprise ✨</p>
+    <button class="btn" id="openBtn">For Hemlata 💖</button>
+    <p class="small">Tip: Open on mobile for full vibe 🌸</p>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" id="closeBtn">✖</button>
+      <h2 class="title">Happy Birthday Hemlata! 🥳💗</h2>
+      <p class="msg" id="message"></p>
+      <button class="btn" id="confettiBtn">One More Surprise ✨</button>
+      <p class="small">From your bestie 💕</p>
+    </div>
+  </div>
+
+  <script>
+    const herName = "Hemlata";
+    const customMsg = `Happy Birthday, ${herName}! 🎂💖
+
+To my best friend 💕
+Thank you for all the laughs, late talks, secrets, and support.
+Life feels lighter and happier with you in it 🌸
+
+May your day be as beautiful, strong, and special as you are.
+Keep shining, keep smiling ✨
+
+Love you forever 💗`;
+
+    const overlay = document.getElementById("overlay");
+    const openBtn = document.getElementById("openBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const msg = document.getElementById("message");
+    const confettiBtn = document.getElementById("confettiBtn");
+
+    msg.textContent = customMsg;
+
+    function openModal(){
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden","false");
+      history.replaceState(null, "", location.pathname + "?open=1");
+    }
+    function closeModal(){
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden","true");
+      history.replaceState(null, "", location.pathname);
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    confettiBtn.addEventListener("click", ()=>{
+      alert("🎉🎉 Hemlataaaaa! You’re the best! 🎉🎉\nAlways stay happy & blessed 💖");
+    });
+
+    // Auto-open if link has ?open=1
+    if (new URLSearchParams(location.search).get("open") === "1") {
+      openModal();
+    }
+  </script>
+</body>
+</html>
